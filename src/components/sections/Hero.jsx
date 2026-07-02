@@ -5,7 +5,6 @@ import {
   FaGithub, FaLinkedin, FaEnvelope,
   FaReact, FaNodeJs,
 } from 'react-icons/fa';
-import { SiFirebase } from 'react-icons/si';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';
 
 const Hero = () => {
@@ -97,7 +96,6 @@ const Hero = () => {
 
   const floatingIcons = [
     { icon: FaReact, color: '#61DAFB', top: '12%', right: '8%', delay: 0 },
-    { icon: SiFirebase, color: '#FFCA28', top: '65%', right: '4%', delay: 1.5 },
     { icon: FaNodeJs, color: '#339933', top: '40%', right: '12%', delay: 0.8 },
   ];
 
@@ -224,7 +222,7 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
             >
-              Crafting premium digital experiences with React, Firebase & modern web technologies.
+              Crafting premium digital experiences with React, Node.js & modern web technologies.
               Turning complex ideas into elegant, high-performance applications.
             </motion.p>
 
@@ -247,8 +245,8 @@ const Hero = () => {
               </motion.a>
 
               <motion.a
-                href="/resume.pdf"
-                download
+                href="/Muhammad_Hasan_Resume.pdf"
+                download="Muhammad_Hasan_Resume.pdf"
                 className="btn-secondary group text-sm"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
@@ -346,8 +344,7 @@ const Hero = () => {
               {/* Orbiting icon cards */}
               {[
                 { icon: FaReact, color: '#61DAFB', label: 'React', angle: -30, distance: 135 },
-                { icon: SiFirebase, color: '#FFCA28', label: 'Firebase', angle: 100, distance: 125 },
-                { icon: FaNodeJs, color: '#339933', label: 'Node.js', angle: 210, distance: 130 },
+                { icon: FaNodeJs, color: '#339933', label: 'Node.js', angle: 150, distance: 130 },
               ].map(({ icon: Icon, color, label, angle, distance }) => {
                 const rad = (angle * Math.PI) / 180;
                 const x = Math.cos(rad) * distance;

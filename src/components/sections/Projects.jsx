@@ -241,53 +241,63 @@ const ProjectCard = ({ project, index }) => {
             </div>
 
             {/* Action buttons */}
-            <div className="flex items-center gap-3 pt-1">
-              <motion.a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold glass border border-white/[0.09] text-gray-300 hover:text-white hover:border-white/20 transition-all duration-200"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <FaGithub />
-                GitHub
-              </motion.a>
+            {project.isMobile ? (
+              project.github && (
+                <div className="flex items-center gap-3 pt-1">
+                  <motion.a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200"
+                    style={{
+                      background: `linear-gradient(135deg, ${project.accentColor}CC, ${project.accentColor}88)`,
+                      boxShadow: `0 0 20px ${project.accentColor}22`,
+                    }}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                  >
+                    <FiExternalLink />
+                    View Repo
+                  </motion.a>
+                </div>
+              )
+            ) : (
+              (project.github || (project.live && project.live !== '#')) && (
+                <div className="flex items-center gap-3 pt-1">
+                  {project.github && (
+                    <motion.a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold glass border border-white/[0.09] text-gray-300 hover:text-white hover:border-white/20 transition-all duration-200"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                    >
+                      <FaGithub />
+                      GitHub
+                    </motion.a>
+                  )}
 
-              {!project.isMobile ? (
-                <motion.a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200"
-                  style={{
-                    background: `linear-gradient(135deg, ${project.accentColor}CC, ${project.accentColor}88)`,
-                    boxShadow: `0 0 20px ${project.accentColor}22`,
-                  }}
-                  whileHover={{ scale: 1.03, boxShadow: `0 0 30px ${project.accentColor}40` }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <MdOutlineRocketLaunch />
-                  Live Demo
-                </motion.a>
-              ) : (
-                <motion.a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200"
-                  style={{
-                    background: `linear-gradient(135deg, ${project.accentColor}CC, ${project.accentColor}88)`,
-                    boxShadow: `0 0 20px ${project.accentColor}22`,
-                  }}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <FiExternalLink />
-                  View Repo
-                </motion.a>
-              )}
-            </div>
+                  {project.live && project.live !== '#' && (
+                    <motion.a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200"
+                      style={{
+                        background: `linear-gradient(135deg, ${project.accentColor}CC, ${project.accentColor}88)`,
+                        boxShadow: `0 0 20px ${project.accentColor}22`,
+                      }}
+                      whileHover={{ scale: 1.03, boxShadow: `0 0 30px ${project.accentColor}40` }}
+                      whileTap={{ scale: 0.97 }}
+                    >
+                      <MdOutlineRocketLaunch />
+                      Live Demo
+                    </motion.a>
+                  )}
+                </div>
+              )
+            )}
           </div>
         </div>
       </TiltCard>

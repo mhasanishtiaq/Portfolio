@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import CountUp from "react-countup";
 import { FaReact, FaNodeJs, FaGithub } from "react-icons/fa";
-import { SiFirebase, SiTailwindcss, SiSocketdotio } from "react-icons/si";
+import { SiTailwindcss, SiSocketdotio } from "react-icons/si";
 import { HiSparkles } from "react-icons/hi";
 import { cardVariants, staggerContainer, viewportConfig } from "../../utils/animations";
 import { stats } from "../../utils/data";
@@ -33,7 +33,6 @@ const StatCard = ({ value, suffix, label, delay }) => {
 const techStack = [
   { icon: FaReact, color: "#61DAFB", name: "React" },
   { icon: FaNodeJs, color: "#339933", name: "Node.js" },
-  { icon: SiFirebase, color: "#FFCA28", name: "Firebase" },
   { icon: SiTailwindcss, color: "#06B6D4", name: "Tailwind" },
   { icon: SiSocketdotio, color: "#FFFFFF", name: "Socket.io" },
   { icon: FaGithub, color: "#e2e8f0", name: "GitHub" },
@@ -119,12 +118,12 @@ const About = () => {
                 <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
                   I&apos;m a{" "}
                   <span className="text-white font-semibold">Software Engineering student</span>{" "}
-                  passionate about building modern web applications and real-world digital solutions. I enjoy working with React, Firebase, Node.js, and Socket.io to create clean, fast, and user-friendly experiences.
+                  passionate about building modern web applications and real-world digital solutions. I enjoy working with React, Node.js, and Socket.io to create clean, fast, and user-friendly experiences.
                 </p>
                 <p className="text-gray-400 text-sm leading-relaxed">
                   I specialize in{" "}
                   <span className="font-medium" style={{ color: '#fbbf24' }}>full-stack React applications</span>
-                  , real-time systems with Firebase &amp; Socket.io, and multi-tenant{" "}
+                  , real-time systems with Socket.io, and multi-tenant{" "}
                   <span className="font-medium" style={{ color: '#fb923c' }}>SaaS platforms</span>.
                   I&apos;m obsessed with clean code, modern UI/UX, and shipping products users love.
                 </p>
@@ -151,10 +150,10 @@ const About = () => {
           {/* ─── CELL 2: Stats grid — spans 5 cols ─── */}
           <motion.div
             variants={cardVariants}
-            className="md:col-span-5"
+            className="md:col-span-5 flex flex-col gap-3"
           >
             <motion.div
-              className="grid grid-cols-2 gap-4 h-full"
+              className="grid grid-cols-2 gap-4"
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
@@ -164,6 +163,17 @@ const About = () => {
                 <StatCard key={label} value={value} suffix={suffix} label={label} delay={i * 0.15} />
               ))}
             </motion.div>
+            <p className="text-gray-600 text-[11px] text-center">
+              Selected work featured below — more on{' '}
+              <a
+                href="https://github.com/mhasanishtiaq"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-amber-500/30 hover:text-amber-400 transition-colors"
+              >
+                GitHub
+              </a>
+            </p>
           </motion.div>
 
           {/* ─── CELL 3: Tech Stack — spans 5 cols ─── */}

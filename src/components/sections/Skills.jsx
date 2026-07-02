@@ -6,49 +6,60 @@ import { staggerContainer, cardVariants, viewportConfig } from '../../utils/anim
 
 const categories = ['All', 'Frontend', 'Backend', 'Database', 'Tools', 'Design'];
 
-const SkillCard = ({ skill }) => (
-  <motion.div
-    variants={cardVariants}
-    className="group relative glass border border-white/[0.07] rounded-2xl p-5 flex flex-col items-center gap-3 cursor-default
-      hover:border-white/[0.15] hover:bg-white/[0.06]
-      transition-all duration-300"
-    whileHover={{ y: -4, scale: 1.02 }}
-  >
-    {/* Glow behind icon */}
-    <div
-      className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10"
-      style={{ background: `radial-gradient(80px at 50% 0%, ${skill.color}30, transparent)` }}
-    />
+const TIERS = {
+  proficient: { label: 'Proficient', dots: 3 },
+  comfortable: { label: 'Comfortable', dots: 2 },
+  learning: { label: 'Learning', dots: 1 },
+};
 
-    {/* Icon */}
-    <div
-      className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/[0.07] group-hover:border-white/15 transition-colors duration-300"
-      style={{ boxShadow: `0 0 20px ${skill.color}20` }}
+const SkillCard = ({ skill }) => {
+  const tier = TIERS[skill.tier];
+
+  return (
+    <motion.div
+      variants={cardVariants}
+      className="group relative glass border border-white/[0.07] rounded-2xl p-5 flex flex-col items-center gap-3 cursor-default
+        hover:border-white/[0.15] hover:bg-white/[0.06]
+        transition-all duration-300"
+      whileHover={{ y: -4, scale: 1.02 }}
     >
-      <skill.icon style={{ color: skill.color }} className="text-2xl" />
-    </div>
-
-    {/* Name */}
-    <span className="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors duration-200">
-      {skill.name}
-    </span>
-
-    {/* Level bar */}
-    <div className="w-full h-1 bg-white/[0.06] rounded-full overflow-hidden">
-      <motion.div
-        className="h-full rounded-full"
-        style={{ background: `linear-gradient(90deg, ${skill.color}80, ${skill.color})` }}
-        initial={{ width: 0 }}
-        whileInView={{ width: `${skill.level}%` }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      {/* Glow behind icon */}
+      <div
+        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10"
+        style={{ background: `radial-gradient(80px at 50% 0%, ${skill.color}30, transparent)` }}
       />
-    </div>
 
-    {/* Level percentage */}
-    <span className="text-[10px] text-gray-600 font-medium tabular-nums">{skill.level}%</span>
-  </motion.div>
-);
+      {/* Icon */}
+      <div
+        className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/[0.07] group-hover:border-white/15 transition-colors duration-300"
+        style={{ boxShadow: `0 0 20px ${skill.color}20` }}
+      >
+        <skill.icon style={{ color: skill.color }} className="text-2xl" />
+      </div>
+
+      {/* Name */}
+      <span className="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors duration-200">
+        {skill.name}
+      </span>
+
+      {/* Tier dots */}
+      <div className="flex items-center gap-1" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="w-1.5 h-1.5 rounded-full"
+            style={{
+              background: i < tier.dots ? skill.color : 'rgba(255,255,255,0.1)',
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Tier label */}
+      <span className="text-[10px] text-gray-600 font-medium">{tier.label}</span>
+    </motion.div>
+  );
+};
 
 const MarqueeBand = ({ reverse = false }) => {
   const items = [...marqueeSkills, ...marqueeSkills];

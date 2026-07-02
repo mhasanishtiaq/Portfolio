@@ -12,6 +12,10 @@ import {
 import { HiSparkles } from 'react-icons/hi';
 import { TbBrandSocketIo } from 'react-icons/tb';
 
+// Prefix public-folder asset paths with Vite's configured base
+// (e.g. '/Portfolio/' on GitHub Pages) so they resolve correctly when deployed to a subpath.
+export const withBase = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 export const navLinks = [
   { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
@@ -65,9 +69,9 @@ export const projects = [
     accentColor: '#14b8a6',
     icon: '💬',
     screenshots: [
-      '/img/chatkr/messages.png',
-      '/img/chatkr/chat-interface.png',
-      '/img/chatkr/login.png',
+      withBase('/img/chatkr/messages.png'),
+      withBase('/img/chatkr/chat-interface.png'),
+      withBase('/img/chatkr/login.png'),
     ],
     features: ['Real-Time Messaging', 'User Auth & Sessions', 'MySQL Persistence', 'User Search', 'Private Chats'],
     category: 'Full Stack',
@@ -85,10 +89,10 @@ export const projects = [
     accentColor: '#6366f1',
     icon: '🎓',
     screenshots: [
-      '/img/saas/img1.png',
-      '/img/saas/img2.png',
-      '/img/saas/img3.png',
-      '/img/saas/img4.png',
+      withBase('/img/saas/img1.png'),
+      withBase('/img/saas/img2.png'),
+      withBase('/img/saas/img3.png'),
+      withBase('/img/saas/img4.png'),
     ],
     features: ['Multi-School Architecture', 'Fee Management', 'Attendance System', 'Admin Dashboard', 'Real-Time Reports'],
     category: 'SaaS',
@@ -106,11 +110,11 @@ export const projects = [
     accentColor: '#3b82f6',
     icon: '💊',
     screenshots: [
-      '/img/mediquick/img1.jpeg',
-      '/img/mediquick/img2.jpeg',
-      '/img/mediquick/img3.jpeg',
-      '/img/mediquick/img4.jpeg',
-      '/img/mediquick/img5.jpeg',
+      withBase('/img/mediquick/img1.jpeg'),
+      withBase('/img/mediquick/img2.jpeg'),
+      withBase('/img/mediquick/img3.jpeg'),
+      withBase('/img/mediquick/img4.jpeg'),
+      withBase('/img/mediquick/img5.jpeg'),
     ],
     features: ['Medicine Catalog', 'Cart & Orders', 'Daily Sales Tracking', 'Auth System', 'Real-Time Totals'],
     category: 'Mobile App',

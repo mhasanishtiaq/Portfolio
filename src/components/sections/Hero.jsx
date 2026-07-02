@@ -245,7 +245,7 @@ const Hero = () => {
               </motion.a>
 
               <motion.a
-                href="/Muhammad_Hasan_Resume.pdf"
+                href={`${import.meta.env.BASE_URL}Muhammad_Hasan_Resume.pdf`}
                 download="Muhammad_Hasan_Resume.pdf"
                 className="btn-secondary group text-sm"
                 whileHover={{ scale: 1.04 }}
